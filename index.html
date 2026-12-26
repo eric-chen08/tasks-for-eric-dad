@@ -1,0 +1,253 @@
+<!--built by command-center/app/tools/build_mom_page.js from mom_inbox.gs; do not edit by hand-->
+<!doctype html>
+<html lang="en"><head><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Tasks for Eric</title>
+<meta name="apple-mobile-web-app-title" content="Tasks for Eric">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%85%3C/text%3E%3C/svg%3E"><meta charset="utf-8"><meta name="color-scheme" content="dark">
+<style>
+  :root { color-scheme: dark; --bg: #121318; --card: #1c1e26; --line: #2e3240; --text: #f1f2f6; --muted: #a3a9b8; --accent: #f4a259; --accent-ink: #1a1206; --good: #7fd88f; --blue: #7aa2f7; --radius: 16px; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); font: 18px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-text-size-adjust: 100%; }
+  main { max-width: 560px; margin: 0 auto; padding: 22px 16px 60px; }
+  h1 { font-size: 28px; margin: 4px 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 18px; font-size: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+  label.big { display: block; font-weight: 600; font-size: 19px; margin-bottom: 8px; }
+  textarea { width: 100%; background: #0f1015; color: var(--text); border: 2px solid var(--line); border-radius: 12px; padding: 12px 14px; font: inherit; font-size: 20px; resize: vertical; min-height: 96px; outline: none; }
+  textarea:focus { border-color: var(--accent); }
+  textarea::placeholder { color: #6d7384; }
+  #note { min-height: 70px; font-size: 18px; margin-top: 8px; }
+  .whens { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 4px; }
+  .whens button { flex: 1 1 calc(50% - 8px); min-height: 52px; border-radius: 12px; border: 2px solid var(--line); background: transparent; color: var(--text); font: inherit; font-size: 18px; cursor: pointer; }
+  .whens button.on { border-color: var(--accent); background: rgba(244, 162, 89, .16); font-weight: 600; }
+  .pickday { position: relative; flex: 1 1 100%; min-height: 52px; border-radius: 12px; border: 2px solid var(--line); display: flex; align-items: center; justify-content: center; font-size: 18px; cursor: pointer; }
+  .pickday.on { border-color: var(--accent); background: rgba(244, 162, 89, .16); font-weight: 600; }
+  .pickday input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; border: 0; margin: 0; -webkit-appearance: none; appearance: none; }
+  /*a computer cannot open the picker from a tap (Google's frame blocks it), so there the field shows, with its calendar icon*/
+  @media (hover: hover) and (pointer: fine) {
+    .pickday { gap: 12px; cursor: default; }
+    .pickday input { position: static; opacity: 1; width: auto; height: 38px; padding: 0 10px; background: #0f1015; color: var(--text); border: 1px solid var(--line); border-radius: 8px; font: inherit; font-size: 16px; color-scheme: dark; cursor: pointer; -webkit-appearance: auto; appearance: auto; }
+  }
+  .small { color: var(--muted); font-size: 15px; }
+  .link { background: none; border: 0; color: var(--blue); font: inherit; font-size: 16px; padding: 10px 0 0; cursor: pointer; }
+  #send { width: 100%; min-height: 60px; margin-top: 16px; border: 0; border-radius: 14px; background: var(--accent); color: var(--accent-ink); font: inherit; font-size: 21px; font-weight: 700; cursor: pointer; }
+  #send:disabled { opacity: .55; }
+  #msg { min-height: 1.4em; margin-top: 12px; font-size: 17px; text-align: center; }
+  #msg.ok { color: var(--good); }
+  #msg.bad { color: #ef7a7a; }
+  h2 { font-size: 21px; margin: 30px 0 10px; }
+  .item { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 13px 15px; margin-bottom: 10px; }
+  .item .t { font-size: 19px; font-weight: 600; overflow-wrap: anywhere; }
+  .item .n { color: var(--muted); font-size: 16px; margin-top: 2px; overflow-wrap: anywhere; }
+  .item .row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 8px; }
+  .st { display: inline-block; border-radius: 999px; padding: 3px 12px; font-size: 15px; font-weight: 600; }
+  .st.sent { background: #2a2d38; color: var(--muted); }
+  .st.seen { background: rgba(122, 162, 247, .18); color: var(--blue); }
+  .st.planned { background: rgba(244, 162, 89, .18); color: var(--accent); }
+  .st.done { background: rgba(127, 216, 143, .18); color: var(--good); }
+  .reply { margin-top: 8px; padding: 8px 12px; border-left: 3px solid var(--blue); background: rgba(122, 162, 247, .08); border-radius: 0 10px 10px 0; font-size: 17px; overflow-wrap: anywhere; }
+  .item.done .t { color: var(--muted); }
+  .undo { background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 999px; padding: 4px 12px; font: inherit; font-size: 14px; cursor: pointer; }
+  .empty { color: var(--muted); font-size: 16px; }
+  /*what Eric asked them: on top, because it waits for them*/
+  #askbox { margin: 0 0 26px; }
+  #askbox h2 { margin: 14px 0 10px; }
+  .ask { border-color: var(--accent); }
+  .ask.done { border-color: var(--line); }
+  .ask .t { font-size: 20px; }
+  .ask .by { color: var(--accent); font-weight: 600; font-size: 16px; margin-top: 4px; }
+  .ask .mine { margin-top: 8px; font-size: 17px; color: var(--muted); overflow-wrap: anywhere; }
+  .acts { display: flex; gap: 10px; margin-top: 12px; }
+  .acts button { flex: 1; min-height: 52px; border-radius: 12px; font: inherit; font-size: 18px; font-weight: 600; cursor: pointer; border: 2px solid var(--line); background: transparent; color: var(--text); }
+  .acts button.yes { border-color: var(--good); background: rgba(127, 216, 143, .16); color: var(--good); }
+  .acts button.go { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
+  .acts button:disabled { opacity: .55; }
+  .ask textarea { margin-top: 12px; min-height: 76px; font-size: 18px; }
+  .ask .oops { color: #ef7a7a; font-size: 16px; margin-top: 8px; }
+</style></head>
+<body><main>
+  <section id="askbox" hidden><h2>Eric asked you</h2><div id="asks"></div></section>
+  <h1>Tasks for Eric</h1>
+  <p class="sub">Send Eric something he needs to do. It shows up on his computer within a minute. Below you can see when he has read it, which day he will do it, and when it is done.</p>
+  <div class="card">
+    <label class="big" for="text">What does Eric need to do?</label>
+    <textarea id="text" placeholder="Take out the recycling" autocomplete="off"></textarea>
+    <div class="small">To send several, put each one on its own line.</div>
+    <div class="whens" id="whens">
+      <button type="button" data-w="today">Today</button>
+      <button type="button" data-w="tomorrow">Tomorrow</button>
+      <button type="button" data-w="week">This week</button>
+      <button type="button" data-w="" class="on">No rush</button>
+      <label class="pickday" id="pickday"><span id="pickl">📅 Pick a day</span><input type="date" id="date" aria-label="Pick a day"></label>
+    </div>
+    <button type="button" class="link" id="addnote">+ Add a note</button>
+    <textarea id="note" placeholder="Anything else he should know" hidden></textarea>
+    <button type="button" id="send">Send to Eric</button>
+    <div id="msg"></div>
+  </div>
+  <h2>What you have sent</h2>
+  <div id="list"><p class="empty">Loading…</p></div>
+</main>
+<script>
+var EXEC = "https://script.google.com/macros/s/AKfycbz74dDIYYnS4Eu3KPRqir_Qa5Shhx0XXi_A-7f-BsucGF9ZklGhxSTLsZyNnzS0JhSc/exec";
+function call(name, args) {
+  var req = name === 'board' ? fetch(EXEC + (EXEC.indexOf('?') < 0 ? '?' : '&') + 'op=list&who=' + args[0] + (args[1] ? '&seen=1' : ''), {credentials: 'omit', cache: 'no-store'})
+    : fetch(EXEC, {method: 'POST', credentials: 'omit', headers: {'Content-Type': 'text/plain;charset=utf-8'},
+        body: JSON.stringify(name === 'addTasks' ? Object.assign({op: 'add'}, args[0]) : name === 'answerAsk' ? Object.assign({op: 'answer'}, args[0]) : {op: 'back', id: args[0], who: args[1]})});
+  return req.then(function (r) { return r.json(); }).then(function (o) { if (!o || !o.ok) throw new Error((o && o.error) || 'failed'); return name === 'board' || name === 'answerAsk' ? o : o.tasks; });
+}
+window.google = {script: {run: (function () {
+  function mk(ok, bad) { return new Proxy({}, {get: function (_, name) {
+    if (name === 'withSuccessHandler') return function (h) { return mk(h, bad); };
+    if (name === 'withFailureHandler') return function (h) { return mk(ok, h); };
+    return function () { call(name, Array.prototype.slice.call(arguments)).then(function (v) { if (ok) ok(v); }, function (e) { if (bad) bad(e); }); };
+  }}); }
+  return mk(null, null);
+})()}};
+</script><script>
+  var WHO = 'dad';
+  //opened from the command center (its link adds ?peek=1): that is Eric looking, so it does not count as seen
+  var PEEK = /[?&]peek=1/.test(location.search);
+  var when = '', date = '', busy = false;
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]; }); }
+  var WHEN = {today: 'Today', tomorrow: 'Tomorrow', week: 'This week', '': ''};
+  function cap(x) { return x.charAt(0).toUpperCase() + x.slice(1); }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function isoToday() { var d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function whenText(t) {
+    if (t.when === 'date' && t.date) { var w = dayName(t.date); return w === 'today' || w === 'tomorrow' ? cap(w) : 'By ' + w; }
+    return WHEN[t.when] || '';
+  }
+  function setWhen(w, d) {
+    when = w; date = d || '';
+    Array.prototype.forEach.call($('whens').children, function (x) {
+      x.classList.toggle('on', x.id === 'pickday' ? w === 'date' : w !== 'date' && x.getAttribute('data-w') === w);
+    });
+    $('pickl').textContent = w === 'date' ? '📅 ' + cap(dayName(d)) : '📅 Pick a day';
+    if (w !== 'date') $('date').value = '';
+  }
+  function dayName(d) {
+    if (!d) return '';
+    var p = d.split('-'), x = new Date(+p[0], +p[1] - 1, +p[2]), now = new Date();
+    var t = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var diff = Math.round((x - t) / 86400000);
+    if (diff === 0) return 'today';
+    if (diff === 1) return 'tomorrow';
+    return x.toLocaleDateString(undefined, {weekday: 'long', month: 'short', day: 'numeric'});
+  }
+  function ago(iso) {
+    var s = (Date.now() - new Date(iso).getTime()) / 1000;
+    if (s < 90) return 'just now';
+    if (s < 3600) return Math.round(s / 60) + ' min ago';
+    if (s < 86400) return Math.round(s / 3600) + ' h ago';
+    return new Date(iso).toLocaleDateString(undefined, {weekday: 'short', month: 'short', day: 'numeric'});
+  }
+  function state(t) {
+    if (t.state === 'done') return '<span class="st done">Done ✓</span>';
+    if (t.state === 'planned') return '<span class="st planned">On his list' + (t.day ? ' for ' + esc(dayName(t.day)) : '') + '</span>';
+    if (t.state === 'seen') return '<span class="st seen">Eric has seen it</span>';
+    return '<span class="st sent">Sent, not seen yet</span>';
+  }
+  function draw(list) {
+    if (!list || !list.length) { $('list').innerHTML = '<p class="empty">Nothing yet. What you send shows up here.</p>'; return; }
+    $('list').innerHTML = list.map(function (t) {
+      return '<div class="item ' + esc(t.state) + '"><div class="t">' + esc(t.text) + '</div>' +
+        (t.note ? '<div class="n">' + esc(t.note) + '</div>' : '') +
+        '<div class="row">' + state(t) + '<span class="small">' + (whenText(t) ? esc(whenText(t)) + ' · ' : '') + 'sent ' + esc(ago(t.sent)) + '</span>' +
+        (t.state === 'sent' ? '<button type="button" class="undo" data-back="' + esc(t.id) + '">Take back</button>' : '') + '</div>' +
+        (t.reply ? '<div class="reply"><b>Eric:</b> ' + esc(t.reply) + '</div>' : '') + '</div>';
+    }).join('');
+  }
+  //---what Eric asked them---
+  var asks = [], replying = '', draft = '', oops = {};
+  function byText(d) {
+    if (!d) return '';
+    var w = dayName(d);
+    if (w !== 'today' && d < isoToday()) return 'It was for ' + w;
+    return 'By ' + w;
+  }
+  function drawAsks() {
+    $('askbox').hidden = !asks.length;
+    $('asks').innerHTML = asks.map(function (t) {
+      var writing = replying === t.id;
+      return '<div class="item ask' + (t.done ? ' done' : '') + '" data-id="' + esc(t.id) + '"><div class="t">' + esc(t.text) + '</div>' +
+        (t.note ? '<div class="n">' + esc(t.note) + '</div>' : '') +
+        (t.date && !t.done ? '<div class="by">' + esc(byText(t.date)) + '</div>' : '') +
+        (t.done ? '<div class="row"><span class="st done">Done ✓</span><button type="button" class="undo" data-act="undone">Not done yet</button></div>' : '') +
+        (t.reply && !writing ? '<div class="mine"><b>You:</b> ' + esc(t.reply) + '</div>' : '') +
+        (writing ? '<textarea id="replytext" aria-label="Reply to Eric" placeholder="Write back to Eric" maxlength="500">' + esc(draft) + '</textarea><div class="acts"><button type="button" data-act="cancel">Cancel</button><button type="button" class="go" data-act="send">Send reply</button></div>'
+          : t.done ? '' : '<div class="acts"><button type="button" class="yes" data-act="done">Done ✓</button><button type="button" data-act="reply">' + (t.reply ? 'Change reply' : 'Reply') + '</button></div>') +
+        (oops[t.id] ? '<div class="oops">' + esc(oops[t.id]) + '</div>' : '') + '</div>';
+    }).join('');
+  }
+  function show(b) {
+    draw(b.tasks);
+    asks = b.asks || [];
+    //never redraw under a reply being typed
+    if (replying && asks.some(function (t) { return t.id === replying; })) return;
+    replying = ''; drawAsks();
+  }
+  var answering = false;
+  function answer(id, change) {
+    if (answering) return;
+    answering = true; delete oops[id];
+    Array.prototype.forEach.call($('asks').querySelectorAll('button'), function (b) { b.disabled = true; });
+    google.script.run.withSuccessHandler(function (b) {
+      answering = false;
+      if ('reply' in change) { replying = ''; draft = ''; }
+      show(b); if (replying) drawAsks();
+    }).withFailureHandler(function () {
+      answering = false;
+      oops[id] = 'That did not go through. Check the internet and press it again.';
+      drawAsks();
+    }).answerAsk(Object.assign({who: WHO, id: id}, change));
+  }
+  $('asks').addEventListener('input', function (e) { if (e.target.id === 'replytext') draft = e.target.value; });
+  $('asks').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-act]'); if (!b) return;
+    var id = b.closest('.ask').getAttribute('data-id'), act = b.getAttribute('data-act');
+    var t = asks.filter(function (x) { return x.id === id; })[0]; if (!t) return;
+    if (act === 'done') answer(id, {done: true});
+    if (act === 'undone') answer(id, {done: false});
+    if (act === 'reply') { replying = id; draft = t.reply || ''; drawAsks(); $('replytext').focus(); }
+    if (act === 'cancel') { replying = ''; draft = ''; drawAsks(); }
+    if (act === 'send') { if (draft.trim() || t.reply) answer(id, {reply: draft.trim()}); else $('replytext').focus(); }
+  });
+  function load() { if (answering) return; google.script.run.withSuccessHandler(function (b) { if (!answering) show(b); }).withFailureHandler(function () {}).board(WHO, !PEEK); }
+  $('whens').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    setWhen(b.getAttribute('data-w'));
+  });
+  $('date').min = isoToday();
+  $('date').addEventListener('click', function () { try { if (this.showPicker) this.showPicker(); } catch (err) {} });
+  $('date').addEventListener('change', function () { if (this.value) setWhen('date', this.value); else setWhen(''); });
+  $('addnote').addEventListener('click', function () { $('note').hidden = false; this.hidden = true; $('note').focus(); });
+  $('send').addEventListener('click', function () {
+    var text = $('text').value.trim();
+    if (!text) { $('msg').className = 'bad'; $('msg').textContent = 'Type what Eric needs to do first.'; $('text').focus(); return; }
+    if (busy) return;
+    busy = true; $('send').disabled = true; $('msg').className = ''; $('msg').textContent = 'Sending…';
+    google.script.run.withSuccessHandler(function (list) {
+      busy = false; $('send').disabled = false;
+      var n = text.split(/\n+/).filter(function (s) { return s.trim(); }).length;
+      $('text').value = ''; $('note').value = ''; $('note').hidden = true; $('addnote').hidden = false;
+      setWhen('');
+      $('msg').className = 'ok'; $('msg').textContent = (n > 1 ? n + ' tasks sent' : 'Sent') + ' to Eric ✓';
+      draw(list);
+    }).withFailureHandler(function (err) {
+      busy = false; $('send').disabled = false;
+      $('msg').className = 'bad'; $('msg').textContent = 'That did not go through. Check the internet and press Send again.';
+    }).addTasks({who: WHO, text: text, when: when, date: date, note: $('note').value});
+  });
+  $('list').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-back]'); if (!b) return;
+    b.disabled = true;
+    google.script.run.withSuccessHandler(draw).takeBack(b.getAttribute('data-back'), WHO);
+  });
+  load();
+  setInterval(function () { if (!document.hidden) load(); }, 30000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) load(); });
+</script>
+</body></html>
