@@ -1,6 +1,11 @@
 <!--built by command-center/app/tools/build_mom_page.js from mom_inbox.gs; do not edit by hand-->
 <!doctype html>
-<html lang="en"><head><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<html lang="en"><head><script>(function () { try {
+  if (/[?&]peek=1/.test(location.search)) return;
+  var k = localStorage.getItem('private-page-key') || '', last = 0, own = '';
+  ['mom', 'dad', 'you'].forEach(function (w) { var v = JSON.parse(localStorage.getItem('pp.' + w + '.visit') || '{}').last || 0; if (v > last) { last = v; own = w; } });
+  if (/^[\w-]{43}$/.test(k) && own === "dad") location.replace('/family-page/#' + k + '/tasks');
+} catch (e) {} })();</script><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>Tasks for Eric</title>
 <meta name="apple-mobile-web-app-title" content="Tasks for Eric">
 <meta name="robots" content="noindex">
